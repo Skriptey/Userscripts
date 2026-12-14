@@ -70,6 +70,11 @@ your PR — none of them can modify or publish anything.
 | [`lint.yml`](.github/workflows/lint.yml) — Lint Workflows                           | Lints `.github/workflows/**` with `actionlint` (undefined `needs:`, malformed `${{ }}` expressions, invalid `runs-on`, and real shell errors in `run:` blocks at `shellcheck --severity=error`). Only runs when workflow files change. | Install [`actionlint`](https://github.com/rhysd/actionlint) and run `actionlint -color` from the repo root                          |
 | [`pages.yml`](.github/workflows/pages.yml) — Deploy Pages                           | (Runs on push to `main`, not on PRs.) Validates metadata and rebuilds the install index, then deploys it to GitHub Pages.                                                                                                              | `npm run check` + `npm run build:index` cover the same validation/build steps                                                       |
 
+Automatic updates and the one-time GitHub settings behind them are described in
+[`docs/SECURITY-SETUP.md`](docs/SECURITY-SETUP.md). Dependabot opens weekly
+update PRs on `main`, `alpha`, `beta` and `release-candidate`; the checks above
+run on all four branches.
+
 `publish.yml` (mirrors this repo to the public `Skriptey/Userscripts` repo) also
 only runs on push to `main`, never on a PR, so it never gates your change.
 

@@ -14,7 +14,7 @@ name: Lint Workflows
 
 on:
   push:
-    branches: [main]
+    branches: [main, alpha, beta, release-candidate]
     paths:
       - '.github/workflows/**'
   pull_request:

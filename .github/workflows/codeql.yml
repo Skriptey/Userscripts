@@ -7,9 +7,9 @@ name: CodeQL
 
 on:
   push:
-    branches: [main]
+    branches: [main, alpha, beta, release-candidate]
   pull_request:
-    branches: [main]
+    branches: [main, alpha, beta, release-candidate]
   schedule:
     # Weekly drift scan (Mondays 06:17 UTC) so newly published CodeQL
     # queries catch issues even when no code changes land.

@@ -14,7 +14,7 @@ on:
       - 'package-lock.json'
       - '.github/workflows/validate.yml'
   push:
-    branches: [main]
+    branches: [main, alpha, beta, release-candidate]
     paths:
       - 'scripts/**'
       - 'tools/**'

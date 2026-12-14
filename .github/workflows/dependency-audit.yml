@@ -15,7 +15,7 @@ on:
       - 'package-lock.json'
       - '.github/workflows/dependency-audit.yml'
   push:
-    branches: [main]
+    branches: [main, alpha, beta, release-candidate]
     paths:
       - 'package.json'
       - 'package-lock.json'
@@ -37,6 +37,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Audit dependencies (moderate and above)
+        run: npm audit --audit-level=moderate
+
+  # Scheduled runs always execute on the default branch (main), so the weekly
+  # scan of the three channel branches needs its own job that checks each one
+  # out by name. (PR/push runs already cover whichever branch they fire on.)
+  audit-channels:
+    name: npm audit (${{ matrix.branch }})
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [alpha, beta, release-candidate]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.branch }}
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
