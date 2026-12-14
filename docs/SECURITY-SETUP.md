@@ -33,6 +33,15 @@ Things to know:
   free checks above cover `alpha`, `beta` and `release-candidate` in the private
   repo. Publishing those three branches publicly is an open owner decision.
 
+- **Action versions are pinned** to exact commit codes (the readable version
+  sits in a comment beside each). Dependabot keeps both up to date. This stops
+  a hijacked action tag from running new code in our builds. Same approach as
+  Go2My.Link and NetPLAYERapp.
+- Design cross-checked against `MWBMPartners/Go2My.Link` (four-branch Dependabot
+  plus a push-triggered security backport) and `NetPLAYERapp` (lint and static
+  analysis only, no Dependabot). This repo covers everything those do, plus
+  `npm audit` and `gitleaks`.
+
 ## 2. Manual steps — private repo `Skriptey/Userscripts-dev`
 
 The cloud session this was built in is not allowed to change these settings
